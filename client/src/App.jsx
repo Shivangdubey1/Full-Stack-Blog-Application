@@ -1,0 +1,61 @@
+import { Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import CreatePost from "./pages/CreatePost";
+import MyPosts from "./pages/MyPosts";
+import PostDetail from "./pages/PostDetail";
+import EditPost from "./pages/EditPost";
+
+
+function App() {
+  return (
+    <>
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/post/:id" element={<PostDetail />} />
+
+        <Route
+          path="/create"
+          element={
+            <ProtectedRoute>
+              <CreatePost />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/myposts"
+          element={
+            <ProtectedRoute>
+              <MyPosts />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+         path="/edit/:id"
+         element={
+            <ProtectedRoute>
+        <EditPost />
+       </ProtectedRoute>
+  }
+/>
+
+
+
+
+      </Routes>
+    </>
+  );
+}
+
+export default App;
